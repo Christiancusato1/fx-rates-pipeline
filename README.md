@@ -1,7 +1,7 @@
 # fx-rates-pipeline
 
-[![CI](https://github.com/OWNER/fx-rates-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/fx-rates-pipeline/actions/workflows/ci.yml)
-[![Daily FX pipeline](https://github.com/OWNER/fx-rates-pipeline/actions/workflows/daily.yml/badge.svg)](https://github.com/OWNER/fx-rates-pipeline/actions/workflows/daily.yml)
+[![CI](https://github.com/Christiancusato1/fx-rates-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/Christiancusato1/fx-rates-pipeline/actions/workflows/ci.yml)
+[![Daily FX pipeline](https://github.com/Christiancusato1/fx-rates-pipeline/actions/workflows/daily.yml/badge.svg)](https://github.com/Christiancusato1/fx-rates-pipeline/actions/workflows/daily.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
@@ -11,7 +11,6 @@ workflow fetches the latest rates, appends them to a git-versioned CSV, computes
 metrics, publishes a static dashboard to GitHub Pages and opens a GitHub Issue when a currency
 moves more than a configurable threshold.
 
-> Replace `OWNER` in the badge URLs with your GitHub username after pushing.
 
 ## Why
 
