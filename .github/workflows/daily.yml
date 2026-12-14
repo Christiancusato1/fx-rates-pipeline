@@ -1,0 +1,83 @@
+name: Daily FX pipeline
+
+on:
+  schedule:
+    # The provider refreshes once a day around 00:00-00:30 UTC; run after that.
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit data/ and docs/
+  issues: write     # open alert issues
+  pages: write      # deploy the dashboard
+  id-token: write   # required by actions/deploy-pages
+
+concurrency:
+  group: daily-fx-pipeline
+  cancel-in-progress: false
+
+env:
+  # Override in Settings > Secrets and variables > Actions > Variables.
+  FX_ALERT_THRESHOLD_PCT: ${{ vars.FX_ALERT_THRESHOLD_PCT || '3' }}
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install .
+
+      - name: Run pipeline
+        id: run
+        run: |
+          fx-pipeline run
+          if [ -f build/alert.md ]; then echo "alert=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Commit data and dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rates.csv docs/
+          if git diff --cached --quiet; then
+            echo "No new data; nothing to commit."
+          else
+            git commit -m "data: FX rates $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Open alert issue
+        if: steps.run.outputs.alert == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="$(head -n 1 build/alert.md | sed 's/^# //')"
+          existing="$(gh issue list --state all --search "\"$title\" in:title" --json number --jq 'length')"
+          if [ "$existing" != "0" ]; then
+            echo "Issue already exists for: $title"
+            exit 0
+          fi
+          gh label create fx-alert --color D93F0B --description "Daily FX move above threshold" --force
+          gh issue create --title "$title" --body-file build/alert.md --label fx-alert
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+  deploy:
+    needs: pipeline
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
