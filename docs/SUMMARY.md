@@ -1,23 +1,23 @@
 # FX rates summary
 
-Data as of **2026-12-18** (units of currency per 1 USD). Alert threshold: 3% daily move.
+Data as of **2026-12-19** (units of currency per 1 USD). Alert threshold: 3% daily move.
 
 | Currency | Rate | Daily change | Volatility 7d | Volatility 30d | Days |
 |---|---:|---:|---:|---:|---:|
-| ARS | 1,617.68 | -0.18% | n/a | n/a | 5 |
-| BRL | 5.7274 | -0.67% | n/a | n/a | 5 |
-| CLP | 1,014.66 | -0.45% | n/a | n/a | 5 |
-| COP | 3,457.21 | -1.51% | n/a | n/a | 5 |
-| EUR | 0.9334 | -0.20% | n/a | n/a | 5 |
-| MXN | 19.9093 | -0.24% | n/a | n/a | 5 |
-| PEN | 3.4701 | -0.18% | n/a | n/a | 5 |
-| VES | 940.77 | +0.09% | n/a | n/a | 5 |
+| ARS | 1,622.94 | +0.33% | n/a | n/a | 6 |
+| BRL | 5.6707 | -0.99% | n/a | n/a | 6 |
+| CLP | 1,013.42 | -0.12% | n/a | n/a | 6 |
+| COP | 3,470.82 | +0.39% | n/a | n/a | 6 |
+| EUR | 0.9353 | +0.20% | n/a | n/a | 6 |
+| MXN | 20.0627 | +0.77% | n/a | n/a | 6 |
+| PEN | 3.4738 | +0.11% | n/a | n/a | 6 |
+| VES | 947.40 | +0.70% | n/a | n/a | 6 |
 
 ## Biggest movers
 
-1. **COP** -1.51%
-2. **BRL** -0.67%
-3. **CLP** -0.45%
+1. **BRL** -0.99%
+2. **MXN** +0.77%
+3. **VES** +0.70%
 
 Positive change = the currency weakened against USD. Volatility is the sample standard deviation of daily % changes over the window.
 
