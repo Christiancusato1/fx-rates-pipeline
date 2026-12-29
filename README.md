@@ -194,6 +194,16 @@ weakened** against the dollar.
 - **Honest data.** `data/` holds only real fetched rates (starting 2026-12-14). Demo history lives
   in `tests/fixtures/` and is labelled synthetic.
 
+## Use it as an agent skill
+
+A lightweight version of this pipeline is packaged as an agent skill in [`agent-skill/`](agent-skill/). It needs no database or scheduler: one standard-library Python script (3.9+) keeps the history in a CSV file and prints a Markdown report, and the `SKILL.md` tells the agent how to run it and how to read the numbers.
+
+- `fetch` appends the day's USD reference rates for the currencies you choose; running it twice on the same day adds nothing.
+- `report` shows the rate, daily % change, 7- and 30-day volatility, the biggest movers and a threshold alert.
+- A synthetic demo file is included, clearly labelled, so the report can be tried before real data exists.
+
+To install it, copy the folder into your agent's skills directory, for example `~/.claude/skills/latam-fx-tracker/` for Claude Code. It is also listed on [Agensi](https://www.agensi.io/creators/christian-cusato).
+
 ## Roadmap
 
 - Backfill real history from a provider with a historical endpoint (e.g. a paid tier or a

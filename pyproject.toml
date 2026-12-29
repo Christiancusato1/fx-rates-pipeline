@@ -40,6 +40,10 @@ target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
 
+[tool.ruff.lint.per-file-ignores]
+# The agent skill must keep running on Python 3.9, so skip fixes that need 3.10+/3.11+.
+"agent-skill/**" = ["UP017", "B905", "RUF007"]
+
 [tool.ruff.lint.isort]
 known-first-party = ["fx_pipeline"]
 known-local-folder = ["helpers"]
